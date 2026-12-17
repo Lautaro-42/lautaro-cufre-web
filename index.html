@@ -7,11 +7,13 @@
   <meta name="description" content="Diseño y desarrollo páginas web para negocios: tiendas, menús con pedidos por WhatsApp, inmobiliarias, concesionarias, turnos y sistemas de gestión.">
   <meta property="og:title" content="Lautaro Cufré — Diseño y desarrollo web">
   <meta property="og:description" content="Páginas web a medida para comercios y emprendimientos.">
+  <meta property="og:image" content="assets/demos/ropa.webp">
   <meta name="theme-color" content="#0a0b0d">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/demos/ropa.webp">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -37,195 +39,48 @@
     <!-- ===== HERO ===== -->
     <section class="hero" id="inicio">
       <div class="container">
-        <p class="kicker">Diseñador web — Argentina</p>
-        <h1>Diseño y desarrollo páginas web para negocios que quieren vender mejor.</h1>
+        <p class="kicker" data-load style="--d:0"><span class="kicker-mark"></span>Diseñador web — Argentina</p>
+        <h1 data-load style="--d:1">Diseño y desarrollo páginas web para negocios que quieren <span class="accent">vender mejor.</span></h1>
         <div class="hero-bottom">
-          <p class="lead">Tiendas, menús con pedidos por WhatsApp, inmobiliarias, turnos online y sistemas de gestión. Hechas a medida, rápidas y pensadas para usarse desde el celular.</p>
-          <div class="hero-cta">
+          <p class="lead" data-load style="--d:2">Tiendas, menús con pedidos por WhatsApp, inmobiliarias, turnos online y sistemas de gestión. Hechas a medida, rápidas y pensadas para usarse desde el celular.</p>
+          <div class="hero-cta" data-load style="--d:3">
             <a href="#trabajos" class="btn btn-primary">Ver trabajos</a>
-            <a href="https://wa.me/5492291465773?text=Hola%20Lautaro%2C%20quiero%20consultar%20por%20una%20p%C3%A1gina%20web" target="_blank" rel="noopener" class="btn btn-outline">Escribime por WhatsApp</a>
+            <a href="#" data-wa="Hola Lautaro, quiero consultar por una página web" target="_blank" rel="noopener" class="btn btn-outline">Escribime por WhatsApp</a>
           </div>
         </div>
-      </div>
 
-      <div class="container">
-        <ul class="hero-stats">
-          <li><span>Rubros</span>Comercios, gastronomía, inmobiliarias, servicios</li>
-          <li><span>Contacto</span>Pedidos y consultas directo a WhatsApp</li>
-          <li><span>Entrega</span>Publicada con tu dominio, lista para compartir</li>
-        </ul>
+        <!-- Carrusel de demos (se arma solo desde data.js) -->
+        <div class="showcase" data-load style="--d:4">
+          <div class="browser">
+            <div class="browser-bar"><i></i><i></i><i></i><span id="showcaseUrl">demo</span></div>
+            <div class="showcase-frame" id="showcaseFrame"></div>
+          </div>
+          <div class="showcase-tabs" id="showcaseTabs" role="tablist"></div>
+        </div>
       </div>
     </section>
 
     <!-- ===== TRABAJOS ===== -->
     <section class="section" id="trabajos">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <div>
-            <p class="kicker">01 — Trabajos</p>
+            <p class="kicker"><span class="num">01</span> — Trabajos</p>
             <h2>Demos por rubro</h2>
           </div>
           <p class="section-intro">Propuestas conceptuales de lo que puedo hacer para tu negocio. Cada proyecto se diseña con tu marca, tus colores y tu forma de vender.</p>
         </div>
 
-        <div class="filters" role="tablist">
+        <div class="filters reveal" role="tablist">
           <button class="filter active" data-filter="all">Todos</button>
           <button class="filter" data-filter="venta">Venta y pedidos</button>
           <button class="filter" data-filter="catalogo">Catálogos</button>
           <button class="filter" data-filter="sistema">Sistemas y turnos</button>
         </div>
 
-        <div class="demo-grid">
+        <div class="demo-grid" id="demoGrid"></div>
 
-          <article class="demo" data-cat="venta">
-            <div class="mock" data-img="assets/demos/ropa.jpg">
-              <div class="mock-body m-ropa">
-                <div class="m-nav"><b>NØRTE</b><span></span><span></span><span></span><em>Carrito (2)</em></div>
-                <div class="m-ropa-hero">
-                  <div><small>NUEVA COLECCIÓN</small><strong>DROP 02</strong><span class="m-btn">Ver colección</span></div>
-                  <div class="m-hoodie"></div>
-                </div>
-                <div class="m-products">
-                  <div><i></i><p></p><b>$32.000</b></div>
-                  <div><i></i><p></p><b>$18.500</b></div>
-                  <div><i></i><p></p><b>$24.900</b></div>
-                  <div><i></i><p></p><b>$15.000</b></div>
-                </div>
-              </div>
-            </div>
-            <div class="demo-info">
-              <div class="demo-top"><span class="tag">Indumentaria</span><span class="num">01</span></div>
-              <h3>Tienda para marcas de ropa</h3>
-              <p>Colección ordenada por categorías, con talles, colores y pedido por WhatsApp.</p>
-              <a class="demo-link" data-msg="una tienda para mi marca de ropa">Quiero una así</a>
-            </div>
-          </article>
-
-          <article class="demo" data-cat="venta">
-            <div class="mock" data-img="assets/demos/comida.jpg">
-              <div class="mock-body m-food">
-                <div class="m-food-main">
-                  <div class="m-food-head"><b>FUEGO</b><small>Abierto · Delivery</small></div>
-                  <div class="m-food-items">
-                    <div><i></i><p>Doble smash</p><b>$12.000</b><span>+</span></div>
-                    <div><i></i><p>Bacon crispy</p><b>$13.500</b><span>+</span></div>
-                    <div><i></i><p>Veggie</p><b>$11.000</b><span>+</span></div>
-                  </div>
-                </div>
-                <div class="m-cart">
-                  <b>Tu pedido</b>
-                  <p><span>2x Doble smash</span><span>$24.000</span></p>
-                  <p><span>1x Papas</span><span>$5.000</span></p>
-                  <hr>
-                  <p class="tot"><span>Total</span><span>$29.000</span></p>
-                  <span class="m-wa">Pedir por WhatsApp</span>
-                </div>
-              </div>
-            </div>
-            <div class="demo-info">
-              <div class="demo-top"><span class="tag">Gastronomía</span><span class="num">02</span></div>
-              <h3>Menú con carrito y pedido por WhatsApp</h3>
-              <p>El cliente arma su pedido y te llega completo, con el detalle y el total.</p>
-              <a class="demo-link" data-msg="un menú con pedidos por WhatsApp para mi local de comida">Quiero una así</a>
-            </div>
-          </article>
-
-          <article class="demo" data-cat="catalogo">
-            <div class="mock" data-img="assets/demos/inmobiliaria.jpg">
-              <div class="mock-body m-inmo">
-                <div class="m-inmo-hero">
-                  <strong>Encontrá tu próximo hogar</strong>
-                  <div class="m-search"><span>Venta</span><span>Casa</span><span>Zona</span><em>Buscar</em></div>
-                </div>
-                <div class="m-props">
-                  <div><i class="p1"></i><b>USD 98.000</b><p>3 amb · 120 m²</p></div>
-                  <div><i class="p2"></i><b>USD 145.000</b><p>4 amb · pileta</p></div>
-                  <div><i class="p3"></i><b>$450.000/mes</b><p>Alquiler · 2 amb</p></div>
-                </div>
-              </div>
-            </div>
-            <div class="demo-info">
-              <div class="demo-top"><span class="tag">Inmobiliarias</span><span class="num">03</span></div>
-              <h3>Propiedades con filtros</h3>
-              <p>Búsqueda por operación, tipo y zona, con ficha de cada propiedad y consulta directa.</p>
-              <a class="demo-link" data-msg="una web para mi inmobiliaria">Quiero una así</a>
-            </div>
-          </article>
-
-          <article class="demo" data-cat="catalogo">
-            <div class="mock" data-img="assets/demos/autos.jpg">
-              <div class="mock-body m-cars">
-                <aside class="m-side">
-                  <b>Filtros</b>
-                  <span class="on">Autos</span><span>Motos</span><span>0 km</span><span>Usados</span>
-                  <div class="m-range"><i></i></div>
-                </aside>
-                <div class="m-car-grid">
-                  <div><i class="car"></i><b>Sedán 2021</b><p>45.000 km · Nafta</p></div>
-                  <div><i class="car c2"></i><b>Pick-up 2019</b><p>80.000 km · Diésel</p></div>
-                  <div><i class="car c3"></i><b>Hatch 2023</b><p>12.000 km · Nafta</p></div>
-                  <div><i class="car c4"></i><b>SUV 2022</b><p>30.000 km · Nafta</p></div>
-                </div>
-              </div>
-            </div>
-            <div class="demo-info">
-              <div class="demo-top"><span class="tag">Concesionarias</span><span class="num">04</span></div>
-              <h3>Catálogo de vehículos</h3>
-              <p>Stock de autos y motos filtrable por tipo, año y precio, con consulta por unidad.</p>
-              <a class="demo-link" data-msg="un catálogo web para mi concesionaria">Quiero una así</a>
-            </div>
-          </article>
-
-          <article class="demo" data-cat="sistema">
-            <div class="mock" data-img="assets/demos/gestion.jpg">
-              <div class="mock-body m-panel">
-                <aside class="m-pside"><b>Panel</b><span class="on"></span><span></span><span></span><span></span></aside>
-                <div class="m-pmain">
-                  <div class="m-kpis">
-                    <div><small>Ventas hoy</small><b>$248.000</b></div>
-                    <div><small>Pedidos</small><b>37</b></div>
-                    <div><small>Stock bajo</small><b class="warn">4</b></div>
-                  </div>
-                  <div class="m-chart"><i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:50%"></i><i style="--h:80%"></i><i style="--h:60%"></i><i style="--h:92%"></i><i style="--h:72%"></i></div>
-                  <div class="m-rows"><p></p><p></p><p></p></div>
-                </div>
-              </div>
-            </div>
-            <div class="demo-info">
-              <div class="demo-top"><span class="tag">Gestión</span><span class="num">05</span></div>
-              <h3>Sistema de ventas y stock</h3>
-              <p>Panel para controlar ventas, productos y caja del día. Para panaderías, almacenes y comercios.</p>
-              <a class="demo-link" data-msg="un sistema de gestión para mi comercio">Quiero uno así</a>
-            </div>
-          </article>
-
-          <article class="demo" data-cat="sistema">
-            <div class="mock" data-img="assets/demos/turnos.jpg">
-              <div class="mock-body m-turnos">
-                <div class="m-t-left">
-                  <small>BARBERÍA CLÁSICA</small>
-                  <strong>Reservá tu turno online</strong>
-                  <div class="m-services"><span class="on">Corte</span><span>Barba</span><span>Combo</span></div>
-                </div>
-                <div class="m-cal">
-                  <b>Diciembre</b>
-                  <div class="m-days"><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i></i><i></i><i></i></div>
-                  <div class="m-hours"><span>10:00</span><span class="on">11:30</span><span>15:00</span></div>
-                  <em>Confirmar turno</em>
-                </div>
-              </div>
-            </div>
-            <div class="demo-info">
-              <div class="demo-top"><span class="tag">Servicios</span><span class="num">06</span></div>
-              <h3>Reserva de turnos</h3>
-              <p>Servicio, día y horario elegidos desde el celular. Para barberías, estéticas y profesionales.</p>
-              <a class="demo-link" data-msg="una web con turnos online para mi negocio">Quiero una así</a>
-            </div>
-          </article>
-
-        </div>
-
-        <div class="custom-cta">
+        <div class="custom-cta reveal">
           <p><strong>¿Tu rubro no está?</strong> También hago landing pages, webs para profesionales, portfolios y eventos.</p>
           <a href="#contacto" class="btn btn-outline">Contame tu idea</a>
         </div>
@@ -235,24 +90,24 @@
     <!-- ===== SERVICIO ===== -->
     <section class="section section-line" id="servicio">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <div>
-            <p class="kicker">02 — Servicio</p>
+            <p class="kicker"><span class="num">02</span> — Servicio</p>
             <h2>Qué incluye cada web</h2>
           </div>
           <p class="section-intro">Una web que se vea bien, cargue rápido y le haga fácil al cliente escribirte o comprarte.</p>
         </div>
 
-        <div class="includes">
-          <div><h3>Diseño a medida</h3><p>Con tu logo, tus colores y tu estilo. Sin plantillas genéricas.</p></div>
-          <div><h3>Adaptada a celulares</h3><p>Se ve y funciona bien en cualquier pantalla, que es desde donde te visita la mayoría.</p></div>
-          <div><h3>Conectada a WhatsApp</h3><p>Botones y pedidos que llegan a tu chat con el mensaje ya armado.</p></div>
-          <div><h3>Carga rápida</h3><p>Código liviano para que nadie se vaya antes de ver lo que ofrecés.</p></div>
-          <div><h3>Lista para Google</h3><p>Títulos, descripciones y estructura pensados para que te encuentren.</p></div>
-          <div><h3>Publicación</h3><p>Te ayudo con el dominio y la dejo online, lista para compartir.</p></div>
+        <div class="includes reveal-group">
+          <div><span class="inc-num">/01</span><h3>Diseño a medida</h3><p>Con tu logo, tus colores y tu estilo. Sin plantillas genéricas.</p></div>
+          <div><span class="inc-num">/02</span><h3>Adaptada a celulares</h3><p>Se ve y funciona bien en cualquier pantalla, que es desde donde te visita la mayoría.</p></div>
+          <div><span class="inc-num">/03</span><h3>Conectada a WhatsApp</h3><p>Botones y pedidos que llegan a tu chat con el mensaje ya armado.</p></div>
+          <div><span class="inc-num">/04</span><h3>Carga rápida</h3><p>Código liviano para que nadie se vaya antes de ver lo que ofrecés.</p></div>
+          <div><span class="inc-num">/05</span><h3>Lista para Google</h3><p>Títulos, descripciones y estructura pensados para que te encuentren.</p></div>
+          <div><span class="inc-num">/06</span><h3>Publicación</h3><p>Te ayudo con el dominio y la dejo online, lista para compartir.</p></div>
         </div>
 
-        <div class="compare">
+        <div class="compare reveal-group">
           <div class="compare-col">
             <h3>Vender solo por redes</h3>
             <ul>
@@ -276,13 +131,13 @@
     <!-- ===== PROCESO ===== -->
     <section class="section section-line" id="proceso">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <div>
-            <p class="kicker">03 — Proceso</p>
+            <p class="kicker"><span class="num">03</span> — Proceso</p>
             <h2>Cómo trabajamos</h2>
           </div>
         </div>
-        <ol class="steps">
+        <ol class="steps reveal-group">
           <li><span>01</span><h3>Charla inicial</h3><p>Me contás de tu negocio, qué vendés y qué querés lograr.</p></li>
           <li><span>02</span><h3>Propuesta</h3><p>Te muestro un diseño con tu identidad antes de avanzar.</p></li>
           <li><span>03</span><h3>Desarrollo</h3><p>Armo la web completa y la ajustamos juntos.</p></li>
@@ -294,16 +149,16 @@
     <!-- ===== FAQ ===== -->
     <section class="section section-line" id="faq">
       <div class="container faq-grid">
-        <div>
-          <p class="kicker">04 — Preguntas</p>
+        <div class="reveal">
+          <p class="kicker"><span class="num">04</span> — Preguntas</p>
           <h2>Preguntas frecuentes</h2>
         </div>
-        <div class="faq">
-          <details><summary>Ya vendo por Instagram, ¿para qué quiero una web?</summary><p>Instagram sirve para mostrarte, pero los productos se pierden entre publicaciones. La web ordena todo en un solo link: catálogo, precios y contacto. Se complementan.</p></details>
-          <details><summary>¿Necesito tener dominio o hosting?</summary><p>No hace falta que sepas nada de eso. Te ayudo a elegir tu dominio (por ejemplo, tunegocio.com.ar) y me encargo de publicarla.</p></details>
-          <details><summary>¿Puedo ver el diseño antes de que esté terminada?</summary><p>Sí. Primero te muestro una propuesta y la ajustamos juntos antes de publicarla.</p></details>
-          <details><summary>¿Puedo pedir cambios después?</summary><p>Sí. Si querés actualizar productos, precios o textos, lo hablamos y lo resolvemos.</p></details>
-          <details><summary>¿Cuánto sale?</summary><p>Depende de lo que necesites: no es lo mismo una landing que un catálogo con carrito o un sistema de gestión. Escribime y te paso un presupuesto sin compromiso.</p></details>
+        <div class="faq reveal">
+          <details><summary>Ya vendo por Instagram, ¿para qué quiero una web?</summary><div class="faq-body"><p>Instagram sirve para mostrarte, pero los productos se pierden entre publicaciones. La web ordena todo en un solo link: catálogo, precios y contacto. Se complementan.</p></div></details>
+          <details><summary>¿Necesito tener dominio o hosting?</summary><div class="faq-body"><p>No hace falta que sepas nada de eso. Te ayudo a elegir tu dominio (por ejemplo, tunegocio.com.ar) y me encargo de publicarla.</p></div></details>
+          <details><summary>¿Puedo ver el diseño antes de que esté terminada?</summary><div class="faq-body"><p>Sí. Primero te muestro una propuesta y la ajustamos juntos antes de publicarla.</p></div></details>
+          <details><summary>¿Puedo pedir cambios después?</summary><div class="faq-body"><p>Sí. Si querés actualizar productos, precios o textos, lo hablamos y lo resolvemos.</p></div></details>
+          <details><summary>¿Cuánto sale?</summary><div class="faq-body"><p>Depende de lo que necesites: no es lo mismo una landing que un catálogo con carrito o un sistema de gestión. Escribime y te paso un presupuesto sin compromiso.</p></div></details>
         </div>
       </div>
     </section>
@@ -311,31 +166,23 @@
     <!-- ===== CONTACTO ===== -->
     <section class="section section-line contact" id="contacto">
       <div class="container contact-grid">
-        <div>
-          <p class="kicker">05 — Contacto</p>
+        <div class="reveal">
+          <p class="kicker"><span class="num">05</span> — Contacto</p>
           <h2>Hablemos de tu proyecto</h2>
           <p class="contact-intro">Contame qué tipo de negocio tenés y qué necesitás. Te respondo con una idea y un presupuesto.</p>
           <dl class="contact-list">
             <div><dt>Email</dt><dd><a href="mailto:lautarocufre0309@gmail.com">lautarocufre0309@gmail.com</a></dd></div>
-            <div><dt>WhatsApp</dt><dd><a href="https://wa.me/5492291465773" target="_blank" rel="noopener">+54 9 2291 46-5773</a></dd></div>
+            <div><dt>WhatsApp</dt><dd><a href="#" data-wa="" target="_blank" rel="noopener">+54 9 2291 46-5773</a></dd></div>
           </dl>
         </div>
 
-        <form class="contact-form" id="contactForm">
+        <form class="contact-form reveal" id="contactForm">
           <div class="row">
             <label>Nombre<input type="text" name="nombre" required placeholder="Tu nombre"></label>
             <label>Negocio<input type="text" name="negocio" placeholder="Ej: tienda de ropa"></label>
           </div>
           <label>Qué necesitás
-            <select name="tipo">
-              <option>Tienda / catálogo de productos</option>
-              <option>Menú con pedidos por WhatsApp</option>
-              <option>Web para inmobiliaria</option>
-              <option>Catálogo de vehículos</option>
-              <option>Sistema de gestión</option>
-              <option>Reserva de turnos</option>
-              <option>Otra cosa / no estoy seguro</option>
-            </select>
+            <select name="tipo" id="tipoSelect"></select>
           </label>
           <label>Mensaje<textarea name="mensaje" rows="4" placeholder="Contame un poco de tu idea"></textarea></label>
           <button type="submit" class="btn btn-primary">Enviar por WhatsApp</button>
@@ -347,16 +194,40 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>© <span id="year"></span> Lautaro Cufré</span>
-      <span>Diseño y desarrollo web</span>
+      <a href="#inicio" class="brand"><img src="assets/logo.svg" alt="" width="26" height="24"><span>Lautaro Cufré</span></a>
+      <span>© <span id="year"></span> · Diseño y desarrollo web</span>
       <a href="mailto:lautarocufre0309@gmail.com">lautarocufre0309@gmail.com</a>
     </div>
   </footer>
 
-  <a href="https://wa.me/5492291465773?text=Hola%20Lautaro%2C%20quiero%20consultar%20por%20una%20p%C3%A1gina%20web" class="wa-float" target="_blank" rel="noopener" aria-label="Escribime por WhatsApp">
+  <a href="#" data-wa="Hola Lautaro, quiero consultar por una página web" class="wa-float" target="_blank" rel="noopener" aria-label="Escribime por WhatsApp">
     <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>
   </a>
 
+  <!-- Visor de imágenes (se abre al tocar una demo) -->
+  <dialog class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar">✕</button>
+    <img id="lightboxImg" alt="">
+    <p id="lightboxCaption"></p>
+  </dialog>
+
+  <!-- Maqueta de respaldo para demos sin imagen -->
+  <template id="maqueta-panel">
+    <div class="mock-body m-panel">
+      <aside class="m-pside"><b>Panel</b><span class="on"></span><span></span><span></span><span></span></aside>
+      <div class="m-pmain">
+        <div class="m-kpis">
+          <div><small>Ventas hoy</small><b>$248.000</b></div>
+          <div><small>Pedidos</small><b>37</b></div>
+          <div><small>Stock bajo</small><b class="warn">4</b></div>
+        </div>
+        <div class="m-chart"><i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:50%"></i><i style="--h:80%"></i><i style="--h:60%"></i><i style="--h:92%"></i><i style="--h:72%"></i></div>
+        <div class="m-rows"><p></p><p></p><p></p></div>
+      </div>
+    </div>
+  </template>
+
+  <script src="data.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

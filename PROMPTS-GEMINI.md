@@ -1,6 +1,6 @@
 # Prompts para generar las fotos de las demos (Gemini)
 
-Cada imagen va en `assets/demos/` con el nombre exacto que figura abajo. Apenas subas la foto, la web la muestra sola en lugar de la maqueta.
+Cada imagen va en `assets/demos/`. Después, en `data.js`, poné la ruta en el campo `imagen` de esa demo (por ejemplo `"assets/demos/gestion.webp"`).
 
 **Formato:** horizontal 16:10 (por ejemplo 1600×1000), en JPG.
 
