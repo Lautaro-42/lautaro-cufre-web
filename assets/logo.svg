@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 110" fill="none">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="120" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3ab8ff"/><stop offset="1" stop-color="#1f5fff"/>
+    </linearGradient>
+  </defs>
+  <path d="M92 90H14a8 8 0 0 1-8-8V14a8 8 0 0 1 8-8h84a8 8 0 0 1 8 8v52" stroke="url(#g)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M6 26h100" stroke="url(#g)" stroke-width="5"/>
+  <circle cx="18" cy="16" r="3.2" fill="url(#g)"/><circle cx="28" cy="16" r="3.2" fill="url(#g)"/><circle cx="38" cy="16" r="3.2" fill="url(#g)"/>
+  <text x="56" y="66" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="27" fill="url(#g)">&lt;LC/&gt;</text>
+  <g transform="translate(96 88)">
+    <path fill="url(#g)" d="M-3.5-19h7l1.4 5.2 4.6 1.9 4.7-2.7 5 5-2.7 4.7 1.9 4.6 5.2 1.4v7l-5.2 1.4-1.9 4.6 2.7 4.7-5 5-4.7-2.7-4.6 1.9L3.5 19h-7l-1.4-5.2-4.6-1.9-4.7 2.7-5-5 2.7-4.7-1.9-4.6L-19 3.5v-7l5.2-1.4 1.9-4.6-2.7-4.7 5-5 4.7 2.7 4.6-1.9z"/>
+    <circle r="6" fill="#05070d"/>
+  </g>
+</svg>
