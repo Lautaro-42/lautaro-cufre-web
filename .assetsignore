@@ -1,0 +1,6 @@
+# Archivos del repo que NO se publican en la web
+.git
+README.md
+PROMPTS-GEMINI.md
+wrangler.jsonc
+.assetsignore

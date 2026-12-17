@@ -1,0 +1,9 @@
+// Configuración para publicar en Cloudflare Workers (sitio estático)
+{
+  "name": "lautaro-cufre",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page"
+  }
+}
