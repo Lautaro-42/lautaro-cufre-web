@@ -27,49 +27,16 @@ navLinks.querySelectorAll("a").forEach((a) =>
   })
 );
 
-// ===== Efecto de "código escribiéndose" en el hero =====
-const lineas = [
-  ['<span class="c">// tu negocio, online</span>'],
-  ['<span class="k">const</span> ', 'tuNegocio = {'],
-  ['  web: ', '<span class="s">"profesional"</span>,'],
-  ['  pedidos: ', '<span class="s">"por WhatsApp"</span>,'],
-  ['  diseño: ', '<span class="s">"a tu medida"</span>,'],
-  ['  celular: ', '<span class="p">true</span>'],
-  ['};'],
-  [''],
-  ['<span class="k">publicar</span>(tuNegocio); <span class="c">// 🚀</span>'],
-];
-
-const codeEl = document.getElementById("typedCode");
-const textoPlano = (html) => html.replace(/<[^>]+>/g, "");
-let lineaActual = 0;
-let html = "";
-
-function escribirLinea() {
-  if (lineaActual >= lineas.length) {
-    codeEl.innerHTML = html + '<span class="cursor"></span>';
-    return;
-  }
-  const partes = lineas[lineaActual].join("");
-  const total = textoPlano(partes).length;
-  let i = 0;
-  const timer = setInterval(() => {
-    i++;
-    // Mostramos la línea en texto plano mientras se escribe, y coloreada al terminar
-    codeEl.innerHTML = html + textoPlano(partes).slice(0, i) + '<span class="cursor"></span>';
-    if (i >= total) {
-      clearInterval(timer);
-      html += partes + "\n";
-      lineaActual++;
-      setTimeout(escribirLinea, 120);
-    }
-  }, 28);
-}
-if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  codeEl.innerHTML = lineas.map((l) => l.join("")).join("\n");
-} else {
-  setTimeout(escribirLinea, 500);
-}
+// ===== Fotos de las demos =====
+// Si existe la imagen (ej: assets/demos/ropa.jpg), reemplaza la maqueta dibujada con CSS.
+// Si todavía no la subiste, queda la maqueta.
+document.querySelectorAll(".mock[data-img]").forEach((mock) => {
+  const img = new Image();
+  img.alt = mock.closest(".demo").querySelector("h3").textContent;
+  img.loading = "lazy";
+  img.onload = () => mock.replaceChildren(img);
+  img.src = mock.dataset.img;
+});
 
 // ===== Filtros de demos =====
 const filtros = document.querySelectorAll(".filter");
@@ -88,7 +55,7 @@ filtros.forEach((btn) => {
 
 // ===== Botones "Quiero una así" → WhatsApp con mensaje armado =====
 document.querySelectorAll(".demo-link").forEach((link) => {
-  link.href = linkWhatsApp(`Hola Lautaro! Vi tu web y me interesa ${link.dataset.msg}.`);
+  link.href = linkWhatsApp(`Hola Lautaro, vi tu web y me interesa ${link.dataset.msg}.`);
   link.target = "_blank";
   link.rel = "noopener";
 });
@@ -98,7 +65,7 @@ document.getElementById("contactForm").addEventListener("submit", (e) => {
   e.preventDefault();
   const datos = new FormData(e.target);
   const mensaje =
-    `Hola Lautaro! Soy ${datos.get("nombre")}.` +
+    `Hola Lautaro, soy ${datos.get("nombre")}.` +
     (datos.get("negocio") ? `\nMi negocio: ${datos.get("negocio")}` : "") +
     `\nNecesito: ${datos.get("tipo")}` +
     (datos.get("mensaje") ? `\n${datos.get("mensaje")}` : "");
@@ -117,6 +84,7 @@ const observer = new IntersectionObserver(
   },
   { threshold: 0.12 }
 );
+document.querySelectorAll(".section-head, .demo, .includes, .compare, .steps, .faq, .contact-grid").forEach((el) => el.classList.add("reveal"));
 document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
 // Año automático en el footer
